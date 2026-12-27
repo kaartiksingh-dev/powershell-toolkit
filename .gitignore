@@ -1,0 +1,6 @@
+# Reports can hold names and email addresses
+*.csv
+
+# Test results
+testResults.xml
+coverage.xml

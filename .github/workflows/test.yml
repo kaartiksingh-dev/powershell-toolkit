@@ -1,0 +1,19 @@
+name: Test the scripts
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check style and run the tests
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer, Pester -Force -Scope CurrentUser
+          $found = Invoke-ScriptAnalyzer ./scripts -Recurse -Severity Warning, Error
+          $found | Format-Table -AutoSize
+          if ($found) { exit 1 }
+          Invoke-Pester ./tests -CI
